@@ -1,0 +1,483 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ole Chicken Burgers - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'ole-yellow': '#FFC107',
+                        'ole-orange': '#FF5722',
+                        'ole-dark': '#212121'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
+                        'slide-up': 'slide-up 0.5s ease-out',
+                        'zoom-in': 'zoom-in 0.3s ease-out'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 20px rgba(255, 87, 34, 0.3); }
+            100% { box-shadow: 0 0 40px rgba(255, 87, 34, 0.6); }
+        }
+        
+        @keyframes slide-up {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes zoom-in {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .thumbnail-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+        }
+        
+        .dark .thumbnail-card {
+            background: linear-gradient(135deg, #374151 0%, #1f2937 100%);
+        }
+        
+        .thumbnail-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .dark .thumbnail-card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .thumbnail-icon {
+            transition: all 0.3s ease;
+        }
+        
+        .thumbnail-card:hover .thumbnail-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        
+        .page-content {
+            animation: slide-up 0.5s ease-out;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #FFC107 0%, #FF5722 100%);
+        }
+        
+        .pattern-bg {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='3'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
+    <!-- Dark mode detection -->
+    <script>
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.classList.add('dark');
+        }
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+            if (event.matches) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        });
+    </script>
+
+    <!-- Index Page -->
+    <div id="index-page" class="min-h-screen">
+        <!-- Header -->
+        <header class="gradient-bg pattern-bg relative overflow-hidden">
+            <div class="absolute inset-0 bg-black bg-opacity-10"></div>
+            <div class="relative container mx-auto px-4 py-16 text-center">
+                <div class="animate-zoom-in">
+                    <div class="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-2xl animate-pulse-glow">
+                        <span class="text-ole-orange text-4xl font-bold italic">Ole</span>
+                    </div>
+                    <h1 class="text-5xl md:text-6xl font-bold text-white mb-4 drop-shadow-lg">
+                        Ole Chicken Burgers
+                    </h1>
+                    <p class="text-xl text-white text-opacity-90 mb-8 max-w-2xl mx-auto">
+                        আপনার প্রিয় রেস্টুরেন্টের সম্পূর্ণ সেবা এক জায়গায়
+                    </p>
+                    <div class="animate-float">
+                        <div class="text-white text-lg">
+                            👇 নিচের বিকল্পগুলো দেখুন 👇
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Thumbnails Grid -->
+        <section class="container mx-auto px-4 py-16">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-gray-800 dark:text-white mb-4">আমাদের সেবাসমূহ</h2>
+                <p class="text-lg text-gray-600 dark:text-gray-300">যেকোনো সেবা নির্বাচন করুন</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Thumbnail 1: Menu -->
+                <div class="thumbnail-card bg-white dark:bg-gray-800 rounded-2xl p-8 cursor-pointer shadow-lg" onclick="openPage('menu')">
+                    <div class="text-center">
+                        <div class="thumbnail-icon text-6xl mb-4">🍔</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">মেনু</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">আমাদের সুস্বাদু খাবারের তালিকা দেখুন</p>
+                        <div class="inline-flex items-center text-ole-orange font-semibold">
+                            <span>দেখুন</span>
+                            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thumbnail 2: Order Online -->
+                <div class="thumbnail-card bg-white dark:bg-gray-800 rounded-2xl p-8 cursor-pointer shadow-lg" onclick="openPage('order')">
+                    <div class="text-center">
+                        <div class="thumbnail-icon text-6xl mb-4">🛒</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">অনলাইন অর্ডার</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">ঘরে বসে অর্ডার করুন</p>
+                        <div class="inline-flex items-center text-ole-orange font-semibold">
+                            <span>অর্ডার করুন</span>
+                            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thumbnail 3: Location -->
+                <div class="thumbnail-card bg-white dark:bg-gray-800 rounded-2xl p-8 cursor-pointer shadow-lg" onclick="openPage('location')">
+                    <div class="text-center">
+                        <div class="thumbnail-icon text-6xl mb-4">📍</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">আমাদের ঠিকানা</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">আমাদের শাখাগুলো খুঁজে নিন</p>
+                        <div class="inline-flex items-center text-ole-orange font-semibold">
+                            <span>দেখুন</span>
+                            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thumbnail 4: About Us -->
+                <div class="thumbnail-card bg-white dark:bg-gray-800 rounded-2xl p-8 cursor-pointer shadow-lg" onclick="openPage('about')">
+                    <div class="text-center">
+                        <div class="thumbnail-icon text-6xl mb-4">ℹ️</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">আমাদের সম্পর্কে</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">আমাদের ইতিহাস ও লক্ষ্য জানুন</p>
+                        <div class="inline-flex items-center text-ole-orange font-semibold">
+                            <span>পড়ুন</span>
+                            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thumbnail 5: Contact -->
+                <div class="thumbnail-card bg-white dark:bg-gray-800 rounded-2xl p-8 cursor-pointer shadow-lg" onclick="openPage('contact')">
+                    <div class="text-center">
+                        <div class="thumbnail-icon text-6xl mb-4">📞</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">যোগাযোগ</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">আমাদের সাথে যোগাযোগ করুন</p>
+                        <div class="inline-flex items-center text-ole-orange font-semibold">
+                            <span>যোগাযোগ করুন</span>
+                            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Thumbnail 6: Special Offers -->
+                <div class="thumbnail-card bg-white dark:bg-gray-800 rounded-2xl p-8 cursor-pointer shadow-lg" onclick="openPage('offers')">
+                    <div class="text-center">
+                        <div class="thumbnail-icon text-6xl mb-4">🎁</div>
+                        <h3 class="text-2xl font-bold text-gray-800 dark:text-white mb-3">বিশেষ অফার</h3>
+                        <p class="text-gray-600 dark:text-gray-300 mb-4">আকর্ষণীয় ছাড় ও অফার দেখুন</p>
+                        <div class="inline-flex items-center text-ole-orange font-semibold">
+                            <span>অফার দেখুন</span>
+                            <svg class="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="bg-ole-dark text-white py-12">
+            <div class="container mx-auto px-4 text-center">
+                <div class="w-16 h-16 bg-ole-orange rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white text-2xl font-bold italic">Ole</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">Ole Chicken Burgers</h3>
+                <p class="text-gray-300 mb-4">স্বাদের নতুন অভিজ্ঞতা</p>
+                <div class="flex justify-center space-x-6 text-2xl">
+                    <span class="cursor-pointer hover:text-ole-orange transition-colors">📘</span>
+                    <span class="cursor-pointer hover:text-ole-orange transition-colors">📷</span>
+                    <span class="cursor-pointer hover:text-ole-orange transition-colors">🐦</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Individual Pages -->
+    <!-- Menu Page -->
+    <div id="menu-page" class="page-content hidden min-h-screen">
+        <header class="bg-ole-orange text-white py-8">
+            <div class="container mx-auto px-4">
+                <button onclick="goBack()" class="mb-4 bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← পেছনে যান
+                </button>
+                <h1 class="text-4xl font-bold">🍔 আমাদের মেনু</h1>
+                <p class="text-xl mt-2">সুস্বাদু খাবারের বিস্তৃত তালিকা</p>
+            </div>
+        </header>
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="text-4xl mb-4">🍔</div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">চিকেন বার্গার</h3>
+                    <p class="text-gray-600 dark:text-gray-300">তাজা চিকেন ফিলেট দিয়ে তৈরি</p>
+                    <div class="text-ole-orange font-bold text-lg mt-2">৳২৫০</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="text-4xl mb-4">🍗</div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">ফ্রাইড চিকেন</h3>
+                    <p class="text-gray-600 dark:text-gray-300">ক্রিস্পি ও মসলাদার</p>
+                    <div class="text-ole-orange font-bold text-lg mt-2">৳১৮০</div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <div class="text-4xl mb-4">🍟</div>
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-2">ফ্রেঞ্চ ফ্রাইজ</h3>
+                    <p class="text-gray-600 dark:text-gray-300">গোল্ডেন ক্রিস্পি</p>
+                    <div class="text-ole-orange font-bold text-lg mt-2">৳৮০</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Page -->
+    <div id="order-page" class="page-content hidden min-h-screen">
+        <header class="bg-ole-orange text-white py-8">
+            <div class="container mx-auto px-4">
+                <button onclick="goBack()" class="mb-4 bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← পেছনে যান
+                </button>
+                <h1 class="text-4xl font-bold">🛒 অনলাইন অর্ডার</h1>
+                <p class="text-xl mt-2">ঘরে বসে অর্ডার করুন</p>
+            </div>
+        </header>
+        <div class="container mx-auto px-4 py-12">
+            <div class="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">আপনার নাম</label>
+                        <input type="text" class="w-full px-4 py-3 text-base border rounded-lg focus:ring-2 focus:ring-ole-orange dark:bg-gray-700 dark:text-white" placeholder="নাম লিখুন">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">ফোন নম্বর</label>
+                        <input type="tel" class="w-full px-4 py-3 text-base border rounded-lg focus:ring-2 focus:ring-ole-orange dark:bg-gray-700 dark:text-white" placeholder="ফোন নম্বর">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">ঠিকানা</label>
+                        <textarea class="w-full px-4 py-3 text-base border rounded-lg focus:ring-2 focus:ring-ole-orange dark:bg-gray-700 dark:text-white" rows="3" placeholder="সম্পূর্ণ ঠিকানা"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-ole-orange text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition-all">
+                        অর্ডার নিশ্চিত করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Location Page -->
+    <div id="location-page" class="page-content hidden min-h-screen">
+        <header class="bg-ole-orange text-white py-8">
+            <div class="container mx-auto px-4">
+                <button onclick="goBack()" class="mb-4 bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← পেছনে যান
+                </button>
+                <h1 class="text-4xl font-bold">📍 আমাদের ঠিকানা</h1>
+                <p class="text-xl mt-2">আমাদের শাখাগুলো দেখুন</p>
+            </div>
+        </header>
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">🏢 প্রধান শাখা</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">📍 ধানমন্ডি, ঢাকা-১২০৫</p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">📞 +৮৮০-১৭১২-৩৪৫৬৭৮</p>
+                    <p class="text-gray-600 dark:text-gray-300">🕒 সকাল ১০টা - রাত ১১টা</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="text-xl font-bold text-gray-800 dark:text-white mb-4">🏢 উত্তরা শাখা</h3>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">📍 উত্তরা, ঢাকা-১২৩০</p>
+                    <p class="text-gray-600 dark:text-gray-300 mb-2">📞 +৮৮০-১৮১২-৩৪৫৬৭৮</p>
+                    <p class="text-gray-600 dark:text-gray-300">🕒 সকাল ১০টা - রাত ১১টা</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div id="about-page" class="page-content hidden min-h-screen">
+        <header class="bg-ole-orange text-white py-8">
+            <div class="container mx-auto px-4">
+                <button onclick="goBack()" class="mb-4 bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← পেছনে যান
+                </button>
+                <h1 class="text-4xl font-bold">ℹ️ আমাদের সম্পর্কে</h1>
+                <p class="text-xl mt-2">আমাদের যাত্রার কাহিনী</p>
+            </div>
+        </header>
+        <div class="container mx-auto px-4 py-12">
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">আমাদের ইতিহাস</h2>
+                    <p class="text-gray-600 dark:text-gray-300 mb-6">
+                        Ole Chicken Burgers ২০১৫ সালে যাত্রা শুরু করে। আমাদের লক্ষ্য হলো সবচেয়ে ভালো মানের 
+                        ও সুস্বাদু খাবার পরিবেশন করা। আমরা তাজা উপাদান ব্যবহার করে প্রতিটি খাবার প্রস্তুত করি।
+                    </p>
+                    <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">আমাদের মিশন</h2>
+                    <p class="text-gray-600 dark:text-gray-300">
+                        গ্রাহক সন্তুষ্টিই আমাদের প্রধান লক্ষ্য। আমরা প্রতিদিন নতুন স্বাদ ও গুণমান নিয়ে 
+                        আসার চেষ্টা করি যাতে আপনার প্রত্যাশা পূরণ হয়।
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact-page" class="page-content hidden min-h-screen">
+        <header class="bg-ole-orange text-white py-8">
+            <div class="container mx-auto px-4">
+                <button onclick="goBack()" class="mb-4 bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← পেছনে যান
+                </button>
+                <h1 class="text-4xl font-bold">📞 যোগাযোগ</h1>
+                <p class="text-xl mt-2">আমাদের সাথে যোগাযোগ করুন</p>
+            </div>
+        </header>
+        <div class="container mx-auto px-4 py-12">
+            <div class="max-w-md mx-auto bg-white dark:bg-gray-800 rounded-lg shadow-lg p-8">
+                <form class="space-y-6">
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">নাম</label>
+                        <input type="text" class="w-full px-4 py-3 text-base border rounded-lg focus:ring-2 focus:ring-ole-orange dark:bg-gray-700 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">ইমেইল</label>
+                        <input type="email" class="w-full px-4 py-3 text-base border rounded-lg focus:ring-2 focus:ring-ole-orange dark:bg-gray-700 dark:text-white">
+                    </div>
+                    <div>
+                        <label class="block text-gray-700 dark:text-gray-300 font-bold mb-2">বার্তা</label>
+                        <textarea class="w-full px-4 py-3 text-base border rounded-lg focus:ring-2 focus:ring-ole-orange dark:bg-gray-700 dark:text-white" rows="4"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-ole-orange text-white py-3 rounded-lg font-bold hover:bg-opacity-90 transition-all">
+                        বার্তা পাঠান
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Offers Page -->
+    <div id="offers-page" class="page-content hidden min-h-screen">
+        <header class="bg-ole-orange text-white py-8">
+            <div class="container mx-auto px-4">
+                <button onclick="goBack()" class="mb-4 bg-white bg-opacity-20 px-4 py-2 rounded-lg hover:bg-opacity-30 transition-all">
+                    ← পেছনে যান
+                </button>
+                <h1 class="text-4xl font-bold">🎁 বিশেষ অফার</h1>
+                <p class="text-xl mt-2">আকর্ষণীয় ছাড় ও অফার</p>
+            </div>
+        </header>
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-gradient-to-r from-ole-yellow to-ole-orange rounded-lg shadow-lg p-8 text-white">
+                    <div class="text-4xl mb-4">🎉</div>
+                    <h3 class="text-2xl font-bold mb-2">কম্বো অফার</h3>
+                    <p class="mb-4">যেকোনো বার্গার + ফ্রাইজ + ড্রিংক</p>
+                    <div class="text-3xl font-bold">মাত্র ৳৩৫০</div>
+                    <div class="text-sm opacity-90 mt-2">নিয়মিত দাম: ৳৪২০</div>
+                </div>
+                <div class="bg-gradient-to-r from-ole-orange to-red-600 rounded-lg shadow-lg p-8 text-white">
+                    <div class="text-4xl mb-4">🍗</div>
+                    <h3 class="text-2xl font-bold mb-2">ফ্যামিলি প্যাক</h3>
+                    <p class="mb-4">৪ পিস চিকেন + ২ বার্গার + ২ ফ্রাইজ</p>
+                    <div class="text-3xl font-bold">মাত্র ৳৬৫০</div>
+                    <div class="text-sm opacity-90 mt-2">নিয়মিত দাম: ৳৮০০</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openPage(pageId) {
+            // Hide index page
+            document.getElementById('index-page').classList.add('hidden');
+            
+            // Show selected page
+            document.getElementById(pageId + '-page').classList.remove('hidden');
+            
+            // Add animation
+            document.getElementById(pageId + '-page').style.animation = 'slide-up 0.5s ease-out';
+        }
+
+        function goBack() {
+            // Hide all pages
+            document.querySelectorAll('.page-content').forEach(page => {
+                page.classList.add('hidden');
+            });
+            
+            // Show index page
+            document.getElementById('index-page').classList.remove('hidden');
+            document.getElementById('index-page').style.animation = 'slide-up 0.5s ease-out';
+        }
+
+        // Add click sound effect (optional)
+        document.querySelectorAll('.thumbnail-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Add click feedback
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+
+
+</body></html>
